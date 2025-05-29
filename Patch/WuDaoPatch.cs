@@ -2,6 +2,7 @@
 using DG.Tweening.Plugins.Core;
 using HarmonyLib;
 using KBEngine;
+using SkySwordKill.Next.DialogSystem;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,32 +38,71 @@ namespace top.Isteyft.MCS.IsTools.Patch
             {
                 if (HasWuDaoSkill(2601))
                 {
-                    __result = Mathf.CeilToInt(__result / 2f);
+                    __result = Mathf.CeilToInt(__result / 1.3f);
+                }
+                if (HasWuDaoSkill(2611))
+                {
+                    __result = Mathf.CeilToInt(__result / 1.5f);
                 }
             }
         }
 
-        [HarmonyPatch(typeof(UIBiGuan))]
+        //[HarmonyPatch(typeof(UIBiGuan))]
+        //public class UIBiGuanPatch
+        //{
+        //    [HarmonyPostfix]
+        //    [HarmonyPatch("getBiguanSpeed")]
+        //    static void Postfix_getBiguanSpeed_XiulianSpeed(ref float __result)
+        //    {
+        //        if (HasWuDaoSkill(2601))
+        //        {
+        //            __result = Mathf.CeilToInt(__result / 1.3f);
+        //        }
+        //        if (HasWuDaoSkill(2611))
+        //        {
+        //            __result = Mathf.CeilToInt(__result / 1.5f);
+        //        }
+        //    }
+
+        //    [HarmonyPatch(typeof(UIBiGuanXiuLianPanel))]
+        //    public class UIBiGuanXiuLianPanelPatch
+        //    {
+        //        [HarmonyPostfix]
+        //        [HarmonyPatch("GetBiguanSpeed")]
+        //        static void Postfix_getBiguanSpeed_XiulianSpeed2(ref float __result)
+        //        {
+        //            if (HasWuDaoSkill(2601))
+        //            {
+        //                __result = Mathf.CeilToInt(__result / 1.3f);
+        //            }
+        //            if (HasWuDaoSkill(2611))
+        //            {
+        //                __result = Mathf.CeilToInt(__result / 1.5f);
+        //            }
+        //        }
+        //    }
+        //}
+
+
+
+        [HarmonyPatch(typeof(Avatar))]
         public class UIBiGuanPatch
         {
             [HarmonyPostfix]
-            [HarmonyPatch("getBiguanSpeed")]
-            static void Postfix_getBiguanSpeed_XiulianSpeed(ref float __result)
+            [HarmonyPatch("levelUp")]
+            public static void levelUp_Postfix()
             {
-                if (HasWuDaoSkill(2601))
-                    __result = Mathf.CeilToInt(__result * 1.1f);
-            }
-        }
-
-        [HarmonyPatch(typeof(UIBiGuanXiuLianPanel))]
-        public class UIBiGuanXiuLianPanelPatch
-        {
-            [HarmonyPostfix]
-            [HarmonyPatch("GetBiguanSpeed")]
-            static void Postfix_getBiguanSpeed_XiulianSpeed2(ref float __result)
-            {
-                if (HasWuDaoSkill(2601))
-                    __result = Mathf.CeilToInt(__result * 1.1f);
+                IsToolsMain.Log("突破");
+                ushort level = Tools.instance.getPlayer().level;
+                ushort num = level;
+                if (num == 7)
+                {
+                    if (HasWuDaoSkill(2612))
+                    {
+                        IsToolsMain.Log("心道金丹");
+                        DialogAnalysis.StartTestDialogEvent("RunLua*魔心相眷_工具#加血量2612", null);
+                    }
+                }
             }
         }
 
