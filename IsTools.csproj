@@ -393,6 +393,7 @@
     <Compile Include="DialogEvent\IS_SetTaskCompleted.cs" />
     <Compile Include="DialogEvent\IS_SetTaskIndex.cs" />
     <Compile Include="IsToolsMain.cs" />
+    <Compile Include="Patch\SpellPatch.cs" />
     <Compile Include="Patch\ModPatch.cs" />
     <Compile Include="Patch\SeidPatch\SkillSeidPatch.cs" />
     <Compile Include="Patch\WuDaoPatch.cs" />
