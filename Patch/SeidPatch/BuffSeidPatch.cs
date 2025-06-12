@@ -34,6 +34,9 @@ namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
                 case 362:
                     ListRealizeSeid362(seid, avatar, __instance);
                     return false;
+                case 363:
+                    ListRealizeSeid363(seid, avatar, flag, __instance);
+                    return false;
                 default:
                     return true;
             }
@@ -72,6 +75,32 @@ namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
             int i = seidJson["value1"].I;
             int i2 = seidJson["value2"].I;
             RoundManager.instance.removeCard(avatar, i, i2);
+        }
+        private static void ListRealizeSeid363(int seid, Avatar avatar, IReadOnlyList<int> flag, Buff instance)
+        {
+            // 从配置获取参数
+            int buffId1 = instance.getSeidJson(seid).GetFieldInt("value1");    // Buff ID列表
+            List<int> buffList1 = instance.getSeidJson(seid).GetFieldList("value2"); // Buff层数列表
+            List<int> buffCounts1 = instance.getSeidJson(seid).GetFieldList("value3"); // Buff层数列表
+            int buffId2 = instance.getSeidJson(seid).GetFieldInt("value4");    // Buff ID列表
+            List<int> buffList2 = instance.getSeidJson(seid).GetFieldList("value5"); // Buff层数列表
+            List<int> buffCounts2 = instance.getSeidJson(seid).GetFieldList("value6"); // Buff层数列表
+            BuffMag buffMag = avatar.buffmag;
+            // 参数校验
+            if (buffMag.HasBuff(buffId1))
+            {
+                for (int i = 0; i < buffList1.Count; i++)
+                {
+                    avatar.spell.addBuff(buffList1[i], buffCounts1[i]);
+                }
+            }
+            else if (buffMag.HasBuff(buffId2)) 
+            {
+                for (int i = 0; i < buffList2.Count; i++)
+                {
+                    avatar.spell.addBuff(buffList2[i], buffCounts2[i]);
+                }
+            }
         }
     }
 }

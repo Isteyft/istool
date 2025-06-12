@@ -5,6 +5,8 @@ using System.Text;
 using System.Threading.Tasks;
 using BepInEx;
 using HarmonyLib;
+using SkySwordKill.NextMoreCommand.Patchs;
+using top.Isteyft.MCS.IsTools.Patch;
 
 namespace top.Isteyft.MCS.IsTools
 {
@@ -44,6 +46,7 @@ namespace top.Isteyft.MCS.IsTools
         {
             IsToolsMain.I = this;
             new Harmony("top.Isteyft.MCS.IsTools.Patch").PatchAll();
+            PlayerSetRandomFaceRandomAvatarPatch.OnSetSpineAvatar += NMCPatch.SpineSpecialSet;
         }
 
     }

@@ -9,9 +9,10 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>top.Isteyft.MCS.IsTools</RootNamespace>
     <AssemblyName>IsTools</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -69,12 +70,20 @@
       <HintPath>D:\SteamLibrary\steamapps\workshop\content\1189490\2824349934\BepInEx\core\BepInEx.Preloader.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="BetterSeidOptimization">
+      <HintPath>..\..\..\gameD\觅长生\mod\新建文件夹\1\nmc\BetterSeidOptimization.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Boo.Lang">
       <HintPath>D:\SteamLibrary\steamapps\common\觅长生\觅长生_Data\Managed\Boo.Lang.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="CsvHelper">
       <HintPath>D:\SteamLibrary\steamapps\common\觅长生\觅长生_Data\Managed\CsvHelper.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="CustomDungeonsMore">
+      <HintPath>..\..\..\gameD\觅长生\mod\新建文件夹\1\nmc\CustomDungeonsMore.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="DemiLib">
@@ -104,6 +113,10 @@
     </Reference>
     <Reference Include="IFacebook">
       <HintPath>D:\SteamLibrary\steamapps\common\觅长生\觅长生_Data\Managed\IFacebook.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MiniExcel">
+      <HintPath>..\..\..\gameD\觅长生\mod\新建文件夹\1\nmc\MiniExcel.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Mono.Cecil">
@@ -137,6 +150,18 @@
     </Reference>
     <Reference Include="Next">
       <HintPath>D:\SteamLibrary\steamapps\workshop\content\1189490\2824845357\plugins\Next.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="NextMoreCommand">
+      <HintPath>..\..\..\gameD\觅长生\mod\新建文件夹\1\nmc\NextMoreCommand.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="spine-csharp">
+      <HintPath>..\..\..\gameD\觅长生\mod\新建文件夹\1\M\spine-csharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="spine-unity">
+      <HintPath>..\..\..\gameD\觅长生\mod\新建文件夹\1\M\spine-unity.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="System" />
@@ -359,6 +384,10 @@
       <HintPath>D:\SteamLibrary\steamapps\common\觅长生\觅长生_Data\Managed\UnityEngine.XRModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="UnsubscribeNextMoreCommandOld">
+      <HintPath>..\..\..\gameD\觅长生\mod\新建文件夹\1\nmc\UnsubscribeNextMoreCommandOld.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="VContainer">
       <HintPath>D:\SteamLibrary\steamapps\common\觅长生\觅长生_Data\Managed\VContainer.dll</HintPath>
       <Private>False</Private>
@@ -387,12 +416,24 @@
   <ItemGroup>
     <Compile Include="Data\SkillSeidMetaData.cs" />
     <Compile Include="Data\BuffSeidMetaData.cs" />
+    <Compile Include="DialogEnv\IS_GetBuffByTypeSum.cs" />
+    <Compile Include="DialogEnv\IS_GetBuffByType.cs" />
+    <Compile Include="DialogEnv\IS_GetCurAllMapIndex.cs" />
+    <Compile Include="DialogEnv\IS_GetCurFubenIndex.cs" />
+    <Compile Include="DialogEnv\IS_GetPlaceName.cs" />
+    <Compile Include="DialogEnv\IS_HasMod.cs" />
+    <Compile Include="DialogEvent\IS_AddShengWang.cs" />
     <Compile Include="DialogEvent\IS_AddTask.cs" />
     <Compile Include="DialogEvent\IS_AutoSave.cs" />
     <Compile Include="DialogEvent\IS_NextTask.cs" />
+    <Compile Include="DialogEvent\IS_NpcWarp.cs" />
+    <Compile Include="DialogEvent\IS_PlayerMove.cs" />
+    <Compile Include="DialogEvent\IS_PlayerWalk.cs" />
+    <Compile Include="DialogEvent\IS_PlayerWarp.cs" />
     <Compile Include="DialogEvent\IS_SetTaskCompleted.cs" />
     <Compile Include="DialogEvent\IS_SetTaskIndex.cs" />
     <Compile Include="IsToolsMain.cs" />
+    <Compile Include="Patch\NMCPatch.cs" />
     <Compile Include="Patch\SpellPatch.cs" />
     <Compile Include="Patch\ModPatch.cs" />
     <Compile Include="Patch\SeidPatch\SkillSeidPatch.cs" />
@@ -406,9 +447,8 @@
     <Compile Include="Util\LogUtils.cs" />
     <Compile Include="Util\TaskUtils.cs" />
     <Compile Include="Util\AutoSaveUtils.cs" />
+    <Compile Include="Util\WarpUtils.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="DialogEnv\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
