@@ -46,7 +46,6 @@ namespace top.Isteyft.MCS.IsTools
         {
             IsToolsMain.I = this;
             new Harmony("top.Isteyft.MCS.IsTools.Patch").PatchAll();
-            PlayerSetRandomFaceRandomAvatarPatch.OnSetSpineAvatar += NMCPatch.SpineSpecialSet;
         }
 
     }

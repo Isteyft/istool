@@ -8,3 +8,5 @@ D:\SteamLibrary\steamapps\common\觅长生\本地Mod测试\魔心相眷\IsTools.
 D:\SteamLibrary\steamapps\common\觅长生\本地Mod测试\魔心相眷\IsTools.pdb
 D:\SteamLibrary\steamapps\common\觅长生\本地Mod测试\魔心相眷\plugins\IsTools.dll
 D:\SteamLibrary\steamapps\common\觅长生\本地Mod测试\魔心相眷\plugins\IsTools.pdb
+D:\SteamLibrary\steamapps\common\觅长生\本地Mod测试\白泽工具库\plugins\IsTools.dll
+D:\SteamLibrary\steamapps\common\觅长生\本地Mod测试\白泽工具库\plugins\IsTools.pdb

@@ -15,8 +15,10 @@ namespace top.Isteyft.MCS.IsTools.Patch
         [HarmonyPatch(nameof(ModEditorManager.Init)), HarmonyPostfix]
         private static void Init_Postfix()
         {
+            AttackTypeMetaData.Inst.Load();
             BuffSeidMetaData.Inst.Load();
             SkillSeidMetaData.Inst.Load();
+            StaticSkillTypeMetaData.Inst.Load();
         }
     }
 }

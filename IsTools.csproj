@@ -18,7 +18,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>D:\SteamLibrary\steamapps\common\觅长生\本地Mod测试\魔心相眷\plugins\</OutputPath>
+    <OutputPath>D:\SteamLibrary\steamapps\common\觅长生\本地Mod测试\白泽工具库\plugins\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>1</WarningLevel>
@@ -31,6 +31,9 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="0Harmony">
@@ -414,8 +417,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Data\AttackTypeMetaData.cs" />
     <Compile Include="Data\SkillSeidMetaData.cs" />
     <Compile Include="Data\BuffSeidMetaData.cs" />
+    <Compile Include="Data\StaticSkillTypeMetaType.cs" />
     <Compile Include="DialogEnv\IS_GetBuffByTypeSum.cs" />
     <Compile Include="DialogEnv\IS_GetBuffByType.cs" />
     <Compile Include="DialogEnv\IS_GetCurAllMapIndex.cs" />
@@ -433,14 +438,10 @@
     <Compile Include="DialogEvent\IS_SetTaskCompleted.cs" />
     <Compile Include="DialogEvent\IS_SetTaskIndex.cs" />
     <Compile Include="IsToolsMain.cs" />
-    <Compile Include="Patch\NMCPatch.cs" />
-    <Compile Include="Patch\SpellPatch.cs" />
     <Compile Include="Patch\ModPatch.cs" />
     <Compile Include="Patch\SeidPatch\SkillSeidPatch.cs" />
-    <Compile Include="Patch\WuDaoPatch.cs" />
     <Compile Include="Patch\SeidPatch\BuffSeidPatch.cs" />
     <Compile Include="Patch\JsonDataPatch.cs" />
-    <Compile Include="Patch\SeidPatch\WudaoSeidPatch.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="test.cs" />
     <Compile Include="Util\JsonObjectUtils.cs" />
