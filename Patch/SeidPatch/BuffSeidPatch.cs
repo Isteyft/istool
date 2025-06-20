@@ -37,6 +37,9 @@ namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
                 case 363:
                     ListRealizeSeid363(seid, avatar, flag, __instance);
                     return false;
+                case 364:
+                    ListRealizeSeid364(seid, avatar, buffInfo, flag, __instance);
+                    return false;
                 default:
                     return true;
             }
@@ -96,6 +99,52 @@ namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
             }
             else if (buffMag.HasBuff(buffId2)) 
             {
+                for (int i = 0; i < buffList2.Count; i++)
+                {
+                    avatar.spell.addBuff(buffList2[i], buffCounts2[i]);
+                }
+            }
+        }
+        /// <summary>
+        /// SEID 364 拥有全部bufflist1后获得bufflist2
+        /// </summary>
+        private static void ListRealizeSeid364(int seid, Avatar avatar, List<int> buffInfo, IReadOnlyList<int> flag, Buff instance)
+        {
+            // 从配置获取参数
+            List<int> buffList1 = instance.getSeidJson(seid).GetFieldList("value1"); // 需要检查的Buff列表
+            List<int> buffCounts1 = instance.getSeidJson(seid).GetFieldList("value2"); // Buff层数列表
+            List<int> buffList2 = instance.getSeidJson(seid).GetFieldList("value3"); // 全部满足后获得的Buff列表
+            List<int> buffCounts2 = instance.getSeidJson(seid).GetFieldList("value4"); // Buff层数列表
+
+            BuffMag buffMag = avatar.buffmag;
+
+            // 检查是否拥有全部buffList1中的buff
+            bool hasAllBuffs = true;
+            List<int> missingBuffs = new List<int>();
+            List<int> missingBuffCounts = new List<int>();
+
+            for (int i = 0; i < buffList1.Count; i++)
+            {
+                if (!buffMag.HasBuff(buffList1[i]))
+                {
+                    hasAllBuffs = false;
+                    missingBuffs.Add(buffList1[i]);
+                    missingBuffCounts.Add(buffCounts1[i]);
+                }
+            }
+
+            if (!hasAllBuffs)
+            {
+                // 随机获取一个缺失的buff
+                if (missingBuffs.Count > 0)
+                {
+                    int randomIndex = UnityEngine.Random.Range(0, missingBuffs.Count);
+                    avatar.spell.addBuff(missingBuffs[randomIndex], missingBuffCounts[randomIndex] * buffInfo[1]);
+                }
+            }
+            else
+            {
+                // 拥有全部buffList1，添加所有buffList2中的buff
                 for (int i = 0; i < buffList2.Count; i++)
                 {
                     avatar.spell.addBuff(buffList2[i], buffCounts2[i]);

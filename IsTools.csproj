@@ -417,16 +417,15 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Data\AttackTypeMetaData.cs" />
     <Compile Include="Data\SkillSeidMetaData.cs" />
     <Compile Include="Data\BuffSeidMetaData.cs" />
-    <Compile Include="Data\StaticSkillTypeMetaType.cs" />
     <Compile Include="DialogEnv\IS_GetBuffByTypeSum.cs" />
     <Compile Include="DialogEnv\IS_GetBuffByType.cs" />
     <Compile Include="DialogEnv\IS_GetCurAllMapIndex.cs" />
     <Compile Include="DialogEnv\IS_GetCurFubenIndex.cs" />
     <Compile Include="DialogEnv\IS_GetPlaceName.cs" />
     <Compile Include="DialogEnv\IS_HasMod.cs" />
+    <Compile Include="DialogEvent\IS_SetNpcChengHaoId.cs" />
     <Compile Include="DialogEvent\IS_AddShengWang.cs" />
     <Compile Include="DialogEvent\IS_AddTask.cs" />
     <Compile Include="DialogEvent\IS_AutoSave.cs" />
