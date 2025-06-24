@@ -1,6 +1,7 @@
 ﻿using DebuggingEssentials;
 using HarmonyLib;
 using KBEngine;
+using SkySwordKill.Next.DialogSystem;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -39,6 +40,12 @@ namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
                     return false;
                 case 364:
                     ListRealizeSeid364(seid, avatar, buffInfo, flag, __instance);
+                    return false;
+                case 365:
+                    ListRealizeSeid365(seid, avatar, buffInfo, flag, __instance);
+                    return false;
+                case 421:
+                    ListRealizeSeid365(seid, avatar, buffInfo, flag, __instance);
                     return false;
                 default:
                     return true;
@@ -150,6 +157,11 @@ namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
                     avatar.spell.addBuff(buffList2[i], buffCounts2[i]);
                 }
             }
+        }
+        private static void ListRealizeSeid365(int seid, Avatar avatar, List<int> buffInfo, IReadOnlyList<int> flag, Buff instance)
+        {
+            string str = instance.getSeidJson(seid)["value1"].Str;
+            DialogAnalysis.StartTestDialogEvent(str, null);
         }
     }
 }

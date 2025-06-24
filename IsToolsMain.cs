@@ -28,7 +28,7 @@ namespace top.Isteyft.MCS.IsTools
         {
             IsToolsMain.I.Logger.LogInfo("==========[错误]==========");
             IsToolsMain.I.Logger.LogInfo("");
-            IsToolsMain.I.Logger.LogError(message);
+            IsToolsMain.I.Logger.LogInfo(message);
             IsToolsMain.I.Logger.LogInfo("");
             IsToolsMain.I.Logger.LogInfo("==========[IsTools]==========");
         }
@@ -37,7 +37,7 @@ namespace top.Isteyft.MCS.IsTools
         {
             IsToolsMain.I.Logger.LogInfo("==========[警告]==========");
             IsToolsMain.I.Logger.LogInfo("");
-            IsToolsMain.I.Logger.LogWarning(message);
+            IsToolsMain.I.Logger.LogInfo(message);
             IsToolsMain.I.Logger.LogInfo("");
             IsToolsMain.I.Logger.LogInfo("==========[IsTools]==========");
         }

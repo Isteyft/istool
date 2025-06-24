@@ -417,14 +417,24 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Data\StaticSkillSeidMetaData.cs" />
     <Compile Include="Data\SkillSeidMetaData.cs" />
     <Compile Include="Data\BuffSeidMetaData.cs" />
     <Compile Include="DialogEnv\IS_GetBuffByTypeSum.cs" />
     <Compile Include="DialogEnv\IS_GetBuffByType.cs" />
     <Compile Include="DialogEnv\IS_GetCurAllMapIndex.cs" />
     <Compile Include="DialogEnv\IS_GetCurFubenIndex.cs" />
+    <Compile Include="DialogEnv\IS_GetNpcWuDaoLevel.cs" />
+    <Compile Include="DialogEnv\IS_GetNpcStaticSkillLevel.cs" />
+    <Compile Include="DialogEnv\IS_GetStaticValue.cs" />
     <Compile Include="DialogEnv\IS_GetPlaceName.cs" />
+    <Compile Include="DialogEnv\IS_GetMenPai.cs" />
     <Compile Include="DialogEnv\IS_HasMod.cs" />
+    <Compile Include="DialogEvent\IS_AddShengPing.cs" />
+    <Compile Include="DialogEvent\IS_AddFriend.cs" />
+    <Compile Include="DialogEvent\IS_AddSceneNpc.cs" />
+    <Compile Include="DialogEvent\IS_SetStaticValue.cs" />
+    <Compile Include="DialogEvent\IS_SetPlayerChengHaoId.cs" />
     <Compile Include="DialogEvent\IS_SetNpcChengHaoId.cs" />
     <Compile Include="DialogEvent\IS_AddShengWang.cs" />
     <Compile Include="DialogEvent\IS_AddTask.cs" />
@@ -436,8 +446,11 @@
     <Compile Include="DialogEvent\IS_PlayerWarp.cs" />
     <Compile Include="DialogEvent\IS_SetTaskCompleted.cs" />
     <Compile Include="DialogEvent\IS_SetTaskIndex.cs" />
+    <Compile Include="DialogEvent\IS_JoinMenPai.cs" />
+    <Compile Include="DialogEvent\IS_TuPoToStaticSkillLevel.cs" />
     <Compile Include="IsToolsMain.cs" />
     <Compile Include="Patch\ModPatch.cs" />
+    <Compile Include="Patch\SeidPatch\StaticSkillSeidPatch.cs" />
     <Compile Include="Patch\SeidPatch\SkillSeidPatch.cs" />
     <Compile Include="Patch\SeidPatch\BuffSeidPatch.cs" />
     <Compile Include="Patch\JsonDataPatch.cs" />
@@ -445,6 +458,7 @@
     <Compile Include="test.cs" />
     <Compile Include="Util\JsonObjectUtils.cs" />
     <Compile Include="Util\LogUtils.cs" />
+    <Compile Include="Util\StaticSkillUtils.cs" />
     <Compile Include="Util\TaskUtils.cs" />
     <Compile Include="Util\AutoSaveUtils.cs" />
     <Compile Include="Util\WarpUtils.cs" />

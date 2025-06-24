@@ -13,7 +13,7 @@ namespace top.Isteyft.MCS.IsTools.DialogEnv
     {
         public object Execute(DialogEnvQueryContext context)
         {
-            return top.Isteyft.MCS.IsTools.Util.WarpUtils.GetPlaceName();
+            return Util.WarpUtils.GetPlaceName();
         }
     }
 }

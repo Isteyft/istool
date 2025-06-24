@@ -17,6 +17,7 @@ namespace top.Isteyft.MCS.IsTools.Patch
         {
             BuffSeidMetaData.Inst.Load();
             SkillSeidMetaData.Inst.Load();
+            StaticSkillSeidMetaData.Inst.Load();
         }
     }
 }
