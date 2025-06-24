@@ -44,9 +44,6 @@ namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
                 case 365:
                     ListRealizeSeid365(seid, avatar, buffInfo, flag, __instance);
                     return false;
-                case 421:
-                    ListRealizeSeid365(seid, avatar, buffInfo, flag, __instance);
-                    return false;
                 default:
                     return true;
             }
