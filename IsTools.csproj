@@ -456,8 +456,10 @@
     <Compile Include="Patch\JsonDataPatch.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="test.cs" />
+    <Compile Include="Util\ItemUtils.cs" />
     <Compile Include="Util\JsonObjectUtils.cs" />
     <Compile Include="Util\LogUtils.cs" />
+    <Compile Include="Util\SettingUtils.cs" />
     <Compile Include="Util\StaticSkillUtils.cs" />
     <Compile Include="Util\TaskUtils.cs" />
     <Compile Include="Util\AutoSaveUtils.cs" />
