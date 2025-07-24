@@ -1,7 +1,7 @@
-using System.Collections.Generic;
-using System.IO;
 using SkySwordKill.Next.DialogSystem;
 using SkySwordKill.NextMoreCommand.Utils;
+using System.Collections.Generic;
+using System.IO;
 
 namespace top.Isteyft.MCS.IsTools.DialogEnv.Mod
 {

@@ -1,6 +1,6 @@
-﻿using System;
-using SkySwordKill.Next.DialogEvent;
+﻿using SkySwordKill.Next.DialogEvent;
 using SkySwordKill.Next.DialogSystem;
+using System;
 
 namespace top.Isteyft.MCS.IsTools.DialogEvent.Player
 {

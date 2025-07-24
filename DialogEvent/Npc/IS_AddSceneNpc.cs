@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using SkySwordKill.Next.DialogEvent;
+﻿using SkySwordKill.Next.DialogEvent;
 using SkySwordKill.Next.DialogSystem;
+using System;
 using UnityEngine.SceneManagement;
 
 namespace top.Isteyft.MCS.IsTools.DialogEvent.Npc

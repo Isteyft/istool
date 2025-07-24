@@ -1,15 +1,6 @@
 ﻿using Fungus;
 using JSONClass;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using UnityEngine;
-using Fungus;
-using JSONClass;
 using KBEngine;
-using SkySwordKill.Next.FCanvas.FakerCommand;
 
 namespace top.Isteyft.MCS.IsTools.Util
 {
@@ -108,7 +99,7 @@ namespace top.Isteyft.MCS.IsTools.Util
             {
                 // 当前任务未最终阶段
                 SetTaskCompleted(taskId);
-                IsToolsMain.Log($"当前任务阶段为最终阶段，任务已完成: {taskId}"); 
+                IsToolsMain.Log($"当前任务阶段为最终阶段，任务已完成: {taskId}");
             }
             else
             {

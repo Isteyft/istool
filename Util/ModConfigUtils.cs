@@ -1,13 +1,8 @@
-﻿using System;
-using System.Collections;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using MoonSharp.Interpreter.Interop.StandardDescriptors.HardwiredDescriptors;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 
 namespace top.Isteyft.MCS.IsTools.Util
 {
@@ -134,7 +129,7 @@ namespace top.Isteyft.MCS.IsTools.Util
         }
 
         // 保留泛型方法作为可选功能（如果需要获取特定类型）
-        public static T GetConfigProperty<T>(string key,T defaultValue = default)
+        public static T GetConfigProperty<T>(string key, T defaultValue = default)
         {
             if (string.IsNullOrWhiteSpace(key))
             {

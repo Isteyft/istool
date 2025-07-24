@@ -1,16 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BepInEx;
+﻿using BepInEx;
 using HarmonyLib;
-using SkySwordKill.NextMoreCommand.Patchs;
-using top.Isteyft.MCS.IsTools.Patch;
 
 namespace top.Isteyft.MCS.IsTools
 {
-    [BepInPlugin("top.Isteyft.MCS.IsTools","IsTools","1.0.0")]
+    [BepInPlugin("top.Isteyft.MCS.IsTools", "IsTools", "1.0.0")]
     public class IsToolsMain : BaseUnityPlugin
     {
         public static IsToolsMain I;

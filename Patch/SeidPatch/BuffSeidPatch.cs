@@ -1,11 +1,7 @@
-﻿using DebuggingEssentials;
-using HarmonyLib;
+﻿using HarmonyLib;
 using KBEngine;
 using SkySwordKill.Next.DialogSystem;
-using System;
 using System.Collections.Generic;
-using System.Text;
-using top.Isteyft.MCS.IsTools;
 using top.Isteyft.MCS.IsTools.Util;
 
 namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
@@ -71,11 +67,13 @@ namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
             // 应用随机选择的buff
             avatar.spell.addBuff(buffIds[randomIndex], buffCounts[randomIndex]);
         }
+        //去掉所有y灵气
         private static void ListRealizeSeid361(int seid, Avatar avatar, Buff instance)
         {
             int i = instance.getSeidJson(seid)["value1"].I;
             RoundManager.instance.removeCard(avatar, avatar.crystal[i], i);
         }
+        //去掉x点y灵气
         private static void ListRealizeSeid362(int seid, Avatar avatar, Buff instance)
         {
             JSONObject seidJson = instance.getSeidJson(seid);
@@ -101,7 +99,7 @@ namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
                     avatar.spell.addBuff(buffList1[i], buffCounts1[i]);
                 }
             }
-            else if (buffMag.HasBuff(buffId2)) 
+            else if (buffMag.HasBuff(buffId2))
             {
                 for (int i = 0; i < buffList2.Count; i++)
                 {
@@ -155,6 +153,7 @@ namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
                 }
             }
         }
+        //运行next命令
         private static void ListRealizeSeid365(int seid, Avatar avatar, List<int> buffInfo, IReadOnlyList<int> flag, Buff instance)
         {
             string str = instance.getSeidJson(seid)["value1"].Str;

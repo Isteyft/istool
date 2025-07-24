@@ -1,7 +1,7 @@
-﻿using System;
-using JSONClass;
+﻿using JSONClass;
 using SkySwordKill.Next.DialogEvent;
 using SkySwordKill.Next.DialogSystem;
+using System;
 using top.Isteyft.MCS.IsTools.Util;
 
 namespace top.Isteyft.MCS.IsTools.DialogEvent.Task

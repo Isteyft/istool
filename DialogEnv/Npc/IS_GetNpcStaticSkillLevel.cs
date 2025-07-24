@@ -1,7 +1,3 @@
-using System.Collections.Generic;
-using System.IO;
-using GUIPackage;
-using KBEngine;
 using SkySwordKill.Next.DialogSystem;
 using SkySwordKill.NextMoreCommand.Utils;
 using top.Isteyft.MCS.IsTools.Util;
@@ -18,7 +14,8 @@ namespace top.Isteyft.MCS.IsTools.DialogEnv.Npc
             var staticskill = context.GetMyArgs(1, 0);
 
             npcid = NPCEx.NPCIDToNew(npcid);
-            if (NPCEx.IsDeath(npcid)) {
+            if (NPCEx.IsDeath(npcid))
+            {
                 //IsToolsMain.Warning($"npc“—À¿Õˆ");
                 return -1;
             }

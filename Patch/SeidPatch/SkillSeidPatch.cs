@@ -1,13 +1,7 @@
-﻿using DebuggingEssentials;
-using Google.Protobuf.WellKnownTypes;
-using HarmonyLib;
+﻿using HarmonyLib;
 using KBEngine;
-using PaiMai;
-using System;
+using SkySwordKill.Next.DialogSystem;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 
 namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
@@ -31,6 +25,9 @@ namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
                     return false;
                 case 362:
                     realizeSeid362(__instance, seid, attaker, damage, receiver);
+                    return false;
+                case 363:
+                    realizeSeid363(__instance, seid, attaker, damage, receiver);
                     return false;
                 default:
                     return true;
@@ -180,6 +177,14 @@ namespace top.Isteyft.MCS.IsTools.Patch.SeidPatch
 
             // 更新伤害值
             damage[0] = totalDamage;
+        }
+
+        private static void realizeSeid363(GUIPackage.Skill __instance, int seid, Avatar attaker, List<int> damage, Avatar receiver)
+        {
+            // 获取技能配置中的value1值
+            string str = __instance.getSeidJson(seid)["value1"].Str;
+            DialogAnalysis.StartTestDialogEvent(str, null);
+
         }
     }
 }
